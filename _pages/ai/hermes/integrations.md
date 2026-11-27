@@ -35,7 +35,7 @@ A self-hosted Firecrawl instance runs on a different server for web scraping, cr
 - Set `OPENAI_API_KEY` to any value (LM Studio ignores it)
 - This enables structured extraction without a paid cloud API key
 
-For the full Firecrawl breakdown (self-hosting, MCP server configuration, tool reference, and use cases), see [Unified / Firecrawl](/ai/unified/firecrawl/).
+For the full Firecrawl breakdown (self-hosting, MCP server configuration, tool reference, and use cases), see [Firecrawl](/ai/infrastructure/firecrawl/).
 
 ### Forgejo (Self-Hosted Git)
 
@@ -45,14 +45,6 @@ Internal Git server used for:
 - **AI wiki repository** — Knowledge base repo in the Agents organization
 - **Self-hosted alternative** to GitHub for internal/sensitive repos
 
-### Email (Himalaya)
-
-Terminal-based IMAP/SMTP email via the `himalaya` CLI. We built a skill covering:
-
-- Outlook.com/Hotmail.com authentication (3 methods: OAuth2, App Password, Basic Auth)
-- Server settings and token refresh patterns
-- Step-by-step setup guide in `references/outlook-config.md`
-
 ### Hermes API Server
 
 Hermes exposes an OpenAI-compatible API server on port 8642 (configurable). This allows:
@@ -60,7 +52,3 @@ Hermes exposes an OpenAI-compatible API server on port 8642 (configurable). This
 - Other agents (like Claude Code) to use Hermes as an LLM backend
 - Programmatic access to Hermes capabilities
 - API key authentication via `API_SERVER_KEY` in `.env`
-
-### NGINX Proxy (Playground)
-
-The Playground profile manages a Hermes created site served via NGINX on an LXC container. The `nginx-site-admin` skill is the governing umbrella for all site operations, cron jobs, and backup workflows.

@@ -19,9 +19,12 @@
   {% assign is_claude_sidebar = false %}
   {% assign is_homelab_sidebar = false %}
   {% assign is_github_sidebar = false %}
+  {% assign is_infrastructure_sidebar = false %}
   {% unless page.url contains '/projects/' %}
     {% if page.url contains '/ai/' %}
-      {% assign is_ai_sidebar = true %}
+      {% unless page.url contains '/ai/infrastructure' %}
+        {% assign is_ai_sidebar = true %}
+      {% endunless %}
     {% endif %}
     {% if page.url contains '/ai/hermes' %}
       {% assign is_hermes_sidebar = true %}
@@ -35,6 +38,9 @@
   {% endif %}
   {% if page.url contains '/github' %}
     {% assign is_github_sidebar = true %}
+  {% endif %}
+  {% if page.url contains '/ai/infrastructure' %}
+    {% assign is_infrastructure_sidebar = true %}
   {% endif %}
 
   <!-- Left sidebar navigation -->
@@ -51,18 +57,24 @@
 
       <!-- AI sub-nav -->
       <div class="sidebar-group {% if page.layout == 'post' %}{% elsif is_ai_sidebar %}open{% endif %}">
-        <a href="{{ '/ai/' | relative_url }}" class="sidebar-link sidebar-parent {% if page.layout == 'post' %}{% elsif is_ai_sidebar %}active{% endif %}">AI</a>
+        <a href="{{ '/ai/' | relative_url }}" class="sidebar-link sidebar-parent {% if page.layout == 'post' %}{% elsif is_ai_sidebar %}active{% endif %}">AI Agents</a>
         <div class="sidebar-children">
           <div class="sidebar-group {% if page.layout == 'post' %}{% elsif is_hermes_sidebar %}open{% endif %}">
             <a href="{{ '/ai/hermes/' | relative_url }}" class="sidebar-link sidebar-parent sidebar-child {% if page.layout == 'post' %}{% elsif is_hermes_sidebar %}active{% endif %}">Hermes</a>
             <div class="sidebar-children sidebar-nested">
               <a href="{{ '/ai/hermes/profiles/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/profiles/' %}active{% endif %}">Profiles</a>
               <a href="{{ '/ai/hermes/models/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/models/' %}active{% endif %}">Models</a>
-              <a href="{{ '/ai/hermes/cron/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/cron/' %}active{% endif %}">Cron</a>
-              <a href="{{ '/ai/hermes/skills/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/skills/' %}active{% endif %}">Skills</a>
               <a href="{{ '/ai/hermes/integrations/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/integrations/' %}active{% endif %}">Integrations</a>
               <a href="{{ '/ai/hermes/memory/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/memory/' %}active{% endif %}">Memory</a>
-              <a href="{{ '/ai/hermes/kanban/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/hermes/kanban/' %}active{% endif %}">Kanban</a>
+            </div>
+          </div>
+          <div class="sidebar-group {% if page.url contains '/ai/pi' %}open{% endif %}">
+            <a href="{{ '/ai/pi/' | relative_url }}" class="sidebar-link sidebar-parent sidebar-child {% if page.url contains '/ai/pi' %}active{% endif %}">PI Agents</a>
+            <div class="sidebar-children sidebar-nested">
+              <a href="{{ '/ai/pi/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/pi/' %}active{% endif %}">Overview</a>
+              <a href="{{ '/ai/pi/researcher/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/pi/researcher/' %}active{% endif %}">Researcher</a>
+              <a href="{{ '/ai/pi/reviewer/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/pi/reviewer/' %}active{% endif %}">Reviewer</a>
+              <a href="{{ '/ai/pi/coder/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/pi/coder/' %}active{% endif %}">Coder</a>
             </div>
           </div>
           <div class="sidebar-group {% if page.layout == 'post' %}{% elsif is_claude_sidebar %}open{% endif %}">
@@ -76,12 +88,16 @@
               <a href="{{ '/ai/claude/model-override/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/claude/model-override/' %}active{% endif %}">Model Override</a>
             </div>
           </div>
-          <div class="sidebar-group {% if page.layout == 'post' %}{% elsif page.url contains '/ai/unified' %}open{% endif %}">
-            <a href="{{ '/ai/unified/' | relative_url }}" class="sidebar-link sidebar-parent sidebar-child {% if page.layout == 'post' %}{% elsif page.url contains '/ai/unified' %}active{% endif %}">Unified</a>
-            <div class="sidebar-children sidebar-nested">
-              <a href="{{ '/ai/unified/firecrawl/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/unified/firecrawl/' %}active{% endif %}">Firecrawl</a>
-            </div>
-          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-group {% if is_infrastructure_sidebar %}open{% endif %}">
+        <a href="{{ '/ai/infrastructure/firecrawl/' | relative_url }}" class="sidebar-link sidebar-parent {% if is_infrastructure_sidebar %}active{% endif %}">AI Infrastructure</a>
+        <div class="sidebar-children">
+          <a href="{{ '/ai/infrastructure/firecrawl/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/infrastructure/firecrawl/' %}active{% endif %}">Firecrawl</a>
+          <a href="{{ '/ai/infrastructure/searxng/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/infrastructure/searxng/' %}active{% endif %}">SearXNG</a>
+          <a href="{{ '/ai/infrastructure/switchyard/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/infrastructure/switchyard/' %}active{% endif %}">Switchyard</a>
+          <a href="{{ '/ai/infrastructure/buzz/' | relative_url }}" class="sidebar-link sidebar-child {% if page.url == '/ai/infrastructure/buzz/' %}active{% endif %}">Buzz Server</a>
         </div>
       </div>
 

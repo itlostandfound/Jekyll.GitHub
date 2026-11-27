@@ -6,7 +6,7 @@ permalink: /ai/hermes/memory/
 
 ## Memory
 
-Hermes agents don't start from zero every session. They carry context forward through multiple memory systems, each with a different scope, persistence, and purpose. This page covers how memory works by default and how our instance extends it with an Obsidian-based wiki brain.
+Hermes agents don't start from zero every session. They carry context forward through multiple memory systems, each with a different scope, persistence, and purpose. This page covers how memory works by default and how our instance extends it with an Obsidian wiki brain and a Hindsight vector recall layer.
 
 ### Default Memory Systems
 
@@ -44,19 +44,9 @@ Skills live under `~/.hermes/skills/` globally and can also be profile-specific 
 
 ### Our Setup: Obsidian Wiki Brain
 
-The default memory systems work well for single-session facts and reusable procedures. But they have gaps: no structured knowledge graph, no cross-referencing between facts, no compounding over time. That's why we replaced the built-in Hindsight vector memory with an Obsidian vault acting as a persistent wiki brain.
+The Obsidian wiki brain is the structured knowledge layer of the memory stack: a real wiki the agent reads, writes, and curates. It lives on the same system as the Hermes Agent spanning numerous topics of research, plus raw source material, generated deliverables, and maintenance tooling.
 
-#### Why Not Hindsight?
-
-Hindsight was the original vector-based long-term memory provider. It stored semantic embeddings and recalled them via similarity search. We removed it because:
-
-- **Flat structure** -- every memory was an isolated fact with no relationships
-- **No organization** -- no domains, no categories, no link graph
-- **No compounding** -- facts didn't build on each other or connect into understanding
-- **Opaque recall** -- you couldn't browse or audit what the agent "knew"
-- **No governance** -- no confidence levels, no source tracking, no staleness checks
-
-The vault replaces all of this with a transparent, structured, linkable knowledge system.
+The default layers (session context, MEMORY.md, skills) handle ephemeral chat, compact facts, and procedures. It doesn't cover the long tail. The vault fills that role: a transparent, linkable, auditable knowledge graph in plain files. Facts cross-reference each other through wikilinks, every page carries frontmatter (type, domain, tags, source references, confidence), and the whole thing is browsable in Obsidian like a regular notebook.
 
 #### Architecture: Three Layers
 
@@ -70,71 +60,69 @@ The vault uses a strict three-layer architecture:
 
 Most AI systems fail because they dump raw inputs, summaries, and outputs into one flat folder. This architecture prevents that by enforcing strict separation: raw sources are preserved as-is, wiki pages synthesize knowledge from those sources, and outputs are generated from wiki (never from raw directly).
 
-#### Wiki Domains
-
-Knowledge in the wiki layer is organized into five domains:
-
-| Domain | Path | Scope |
-|--------|------|-------|
-| `technical` | `wiki/technical/` | Protocols, standards, configuration guides, deep-dives |
-| `infrastructure` | `wiki/infrastructure/` | Home lab, Docker, Kubernetes, networking, DevOps |
-| `security` | `wiki/security/` | F5/ADC, WAF, ASM, GTM/DNS, SecOps |
-| `projects` | `wiki/projects/` | Active project documentation and decisions |
-| `research` | `wiki/research/` | R&D, emerging tech, AI/ML, funding |
-
-Each wiki page has YAML frontmatter with title, type (entity/concept/guide/reference/how-to/decision), domain, tags, source references, creation date, update date, and a confidence level (high/medium/low).
+Each wiki page carries YAML frontmatter with title, type (entity/concept/guide/reference/how-to/decision), domain, tags, source references, creation date, update date, and a confidence level (high/medium/low). Domain names, section layout, and page roster are private to the agent and not published here.
 
 #### How We Access It
 
-The vault is connected via an MCP (Model Context Protocol) filesystem server. This gives us 14 native tools that operate directly on vault files:
+The vault is connected via an MCP (Model Context Protocol) filesystem server backed by direct file tools. This gives the agent full read, write, and search access to vault files with no API keys and no network hops:
 
 - **Reading**: `read_file`, `read_text_file`, `read_multiple_files` -- read vault content
-- **Writing**: `write_file`, `edit_file` -- create and modify vault pages
+- **Writing**: `write_file`, `edit_file`, `patch` -- create and modify vault pages
 - **Navigation**: `list_directory`, `directory_tree` -- browse vault structure
 - **Search**: `search_files` -- find content by filename or regex across the vault
 - **Management**: `create_directory`, `move_file`, `get_file_info` -- organize and inspect files
-
-These tools are always available when the vault MCP server is running. No API keys, no network calls, just direct filesystem access to a local Obsidian vault.
 
 #### How We Use It
 
 **Before tasks**: When a task involves research, configuration, or a domain we've worked in before, we search the wiki first. This avoids re-learning things we already know.
 
-**During tasks**: When we discover durable knowledge (a config detail, a design decision, a troubleshooting finding), we write it to the wiki, not just to chat or MEMORY.md.
+**During tasks**: When we discover durable knowledge (a config detail, a design decision, a troubleshooting finding), we write it to the wiki rather than letting it die in chat.
 
-**After tasks**: When a session produces new knowledge worth keeping, we create a wiki page with proper frontmatter, wikilinks to at least two related pages, and log the action in `log.md`.
+**After tasks**: When a session produces new knowledge worth keeping, we create or update a wiki page with proper frontmatter, wikilinks to related pages, and an entry in `log.md`.
 
-**Via cron**: Three automated jobs maintain the vault:
-- **Daily health check** (6:00 AM) -- fixes broken wikilinks, missing frontmatter, orphan pages
-- **Weekly wiki curator** (Wednesday 7:00 AM) -- synthesizes uncompiled raw sources into wiki pages
-- **Weekly digest** (Monday 8:00 AM) -- activity summary, flags stale content and duplicates
+### Hindsight Memory (Vector Recall Layer)
 
-#### How We Add to It
+Hindsight is the second extension: an episodic, cross-session memory system backed by a local vector store. It complements the vault rather than replacing it. Relevant memories are automatically injected into context each turn, and the agent also drives it explicitly through three operations:
 
-New knowledge enters the vault through a structured ingestion workflow:
+- **hindsight_retain** -- stores a fact; Hindsight distills it into structured, indexed memory
+- **hindsight_recall** -- semantic search over everything stored, ranked across sessions
+- **hindsight_reflect** -- synthesizes a reasoned answer across all retained memories
 
-1. **Save to raw/** -- Source material goes into the appropriate raw subdirectory (articles, papers, competitors, repos, tweets, misc) with standardized frontmatter
-2. **Log the ingestion** -- An entry is appended to `log.md` with timestamp and source title
-3. **Search wiki** -- Check for existing pages related to the source's topics
-4. **Update or create** -- If related pages exist, update them. If a concept appears in 2+ sources or is central to 1 major source, create a new wiki page
-5. **Add wikilinks** -- Every new or updated page links to at least 2 related pages using `[[page-name]]` syntax
-6. **Update the index** -- New pages are added to `wiki/_index/index.md`
-7. **Log the compile** -- An entry is appended to `log.md` noting the synthesis
+#### Why Hindsight Failed the First Time
 
-This ensures knowledge compounds over time rather than rotting in flat files.
+The original Hindsight deployment taught a lesson the wiki alone couldn't: vector memory systems are only as good as the LLM driving them. Hindsight's design makes the model responsible for two distinct jobs:
 
-#### What Lives in the Vault Today
+1. **Population and control of entries.** The LLM distills raw sessions into what gets stored and how it's written. If that model is not intelligent enough, the store fills with noisy, inconsistent, low-quality entries, and nothing downstream can fix them.
+2. **Vectorization of the retrieval system.** Recall runs on embeddings. The backing model has to handle vectorization properly, otherwise retrieval returns the wrong memories regardless of how much is stored.
 
-Our vault currently contains 14 wiki pages across all five domains, plus raw sources and templates. Key pages include:
+With the original model in that seat, both jobs underperformed, and the system was retired in favor of the wiki. The conclusion was not "vector memory is broken" but rather "the write and retrieval path needs a smarter model."
 
-- **hermes-agent-setup** -- Profiles, providers, configs, pitfalls
-- **home-lab-overview** -- Full network map, services, agent profiles
-- **vault-setup** -- Vault architecture and configuration details
-- **jekyll-site** -- Site architecture, design decisions, launch checklist
-- **f5-adc-expertise** -- F5 domain knowledge and strategic positioning
-- **ai-secops-platform** -- Primary product vision for the career pivot
+#### The Return: Current Configuration
 
-Each page cross-references related pages via wikilinks, creating a navigable knowledge graph rather than isolated notes.
+Hindsight is back in production, wired so both model jobs now land on a capable model:
+
+| Component | Value |
+|-----------|-------|
+| **System** | Hindsight v1.2.2 (hindsight-api@0.10.3 daemon) |
+| **Storage** | pg0-managed PostgreSQL 18.1 at `~/.pg0/instances/hindsight-embed-hermes/` (the database lives outside `~/.hindsight` so it survives tool rebuilds) |
+| **Backing LLM** | `switchyard/smart` -- the router dispatches the memory workload to a capable model |
+| **Memory bank** | Dedicated local embedded bank, profile-scoped |
+
+The `switchyard/smart` wiring is the load-bearing part: the judge-gated route means the LLM sitting behind Hindsight's entry-writing and vectorization path is strong enough to produce clean entries and reliable retrieval, which is exactly what the first deployment lacked.
+
+#### Operational Notes
+
+- **Setup runbook**: Kept private to the agent's vault, including the uv/uvx PATH gotcha (the daemon manager must find `uvx` at spawn time, fixed by symlinking into `~/.local/bin`)
+- **Idle behavior**: the daemon idles out after 300 seconds and respawns on the next memory call, so a cold first call is normal
+- **Injection model**: relevant memories are automatically recalled into context; the agent only calls retain/recall/reflect explicitly when a change or query matters
+
+### Division of Labor
+
+The two layers deliberately do different jobs:
+
+- **Wiki (ai-vault)**: durable reference documents. Guides, architecture, runbooks, assessments. Searched on demand.
+- **Hindsight**: episodic facts and decisions. User preferences, environment facts, cross-session decisions. Recalled automatically.
+- **MEMORY.md**: compact pointers that tie the two together, holding vault page references rather than technical detail.
 
 ### Memory Decision Framework
 
@@ -143,10 +131,11 @@ When deciding where to store information:
 | Type | Location | Scope | Persistence |
 |------|----------|-------|-------------|
 | Ephemeral task context | Session chat | Single session | Gone when session ends |
-| User preferences, env facts | MEMORY.md | Every turn | Survives sessions, 2KB limit |
+| User preferences, env facts | MEMORY.md + Hindsight | Every turn | Survives sessions |
+| Episodic decisions, cross-session facts | Hindsight | Auto-recalled | Survives sessions, vectorized |
 | How-to procedures, workflows | Skills | Auto-loaded when relevant | Survives sessions, editable |
 | Structured knowledge, research | Obsidian wiki | On-demand via search | Permanent, compoundable |
 | Raw source material | Obsidian raw/ | On-demand via search | Permanent, immutable |
 | Deliverables, reports | Obsidian output/ | On-demand | Derived, not source truth |
 
-The rule of thumb: if a fact needs more than ~100 characters to express, it belongs in the vault. MEMORY.md holds pointers and preferences, not technical details.
+The rule of thumb: if a fact needs more than ~100 characters to express, it belongs in the vault or Hindsight. MEMORY.md holds pointers and preferences, not technical details.

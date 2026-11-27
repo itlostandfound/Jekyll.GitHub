@@ -6,11 +6,15 @@ permalink: /about/
 
 <div class="resume-hero">
   <h1 class="resume-name">Michael Yates</h1>
-  <p class="resume-tagline">Infrastructure Architect &nbsp;·&nbsp; Automation Engineer &nbsp;·&nbsp; AI Builder</p>
-  <p class="resume-summary">20+ years across Unix systems, enterprise networking, load balancing, application security, and automation. Now building toward AI orchestration and agent-driven infrastructure — not as a pivot, but as a compounding of everything that came before.</p>
+  <p class="resume-tagline">Application Security &amp; Infrastructure Engineer | Load Balancing, DNS &amp; WAF | Infrastructure Automation</p>
+  <p class="resume-summary">Infrastructure and Application Security Engineer with over two decades of experience building, automating, and securing high-availability application delivery platforms across enterprise environments.</p>
+  <p class="resume-summary">My background centers on the architecture, engineering, and security operations of mission-critical traffic infrastructure, large-scale data center consolidations, and complex migrations. Because I focus on the underlying protocols—TCP/IP, HTTP/HTTPS, DNS, SSL/PKI, and Layer 4/7 security—my approach translates directly across vendors, environments, and modern cloud-native stacks.</p>
+  <p class="resume-summary">Automation and scripting have been core to every role I have held, and I am actively expanding that foundation into modern Platform Engineering and Infrastructure-as-Code. In my home lab, I build and test containerized environments using Proxmox, Docker, K3s, and TrueNAS alongside segmented network security to sharpen my hands-on workflows with Terraform, Ansible, Kubernetes, and AI workload hosting.</p>
+  <p class="resume-summary">Core Specialties:<br />• Traffic &amp; Application Delivery: Layer 4/7 Load Balancing, Global DNS Architecture, Reverse Proxies, SSL/TLS Offloading &amp; PKI<br />• Application Security: Web Application Firewalls (WAF), DDoS Mitigation, and OWASP Top 10 Protection<br />• Infrastructure &amp; Scale: Enterprise Architecture, Data Center Consolidation &amp; Migration, High Availability<br />• Automation &amp; CI/CD: Python, Bash, Perl, REST APIs, Custom Traffic Scripting (iRules), Git &amp; CI/CD Workflows (GitHub Actions, Forgejo), Process Automation<br />• Platforms &amp; Lab Stack: F5 BIG-IP (LTM, GTM/DNS, ASM/AWAF), Linux, Docker, K3s, Proxmox</p>
+  <p class="resume-summary">Current Focus &amp; Active Lab Work:<br />Infrastructure as Code (Terraform &amp; Ansible), Cloud Infrastructure Fundamentals, Kubernetes Orchestration, AI/LLM Inference Hosting, and AI Agent Harness Testing.</p>
   <div class="job-beyond">
     <span class="job-beyond-label">What the resume doesn't say:</span>
-    <p>Started on Cisco as a Network Engineer. Moved through Microsoft web administration. Found F5 back when it still ran on v9. The skills beyond my resume aren't side projects. They're the direction I'm building toward.</p>
+    <p>This page exists so that I can convey the message "Ignore the Vendor Names". The technologies and concepts I have and am learning are not isoloated to vendors, how they do it is. Load balancing, Global Server Load Balancing (GSLB), SSL/TLS termination, web application delivery and firewalling: those are platform-agnostic problems, and the vendor console is just syntax. Learn what the traffic and the threats are actually doing, and moving between platforms becomes a translation exercise instead of a restart.</p>
   </div>
 </div>
 
@@ -21,115 +25,148 @@ permalink: /about/
     <div class="skill-card">
       <h3>F5 Networks</h3>
       <ul>
-        <li>F5 BIG-IP LTM, GTM/DNS, ASM/WAF</li>
-        <li>SSL Off-Load, RAM Cache, Distributed Processing</li>
-        <li>BIG-IP v9.x.x – v17.x.x</li>
-        <li>TMOS iRules (TCL), TMSH, iCall</li>
-        <li>F5 ASM/WAF, DCS/XC, SHAPE</li>
-        <li>VIPRION, iSeries, rSeries, VE</li>
+        <li>BIG-IP LTM (Local Traffic Manager)</li>
+        <li>BIG-IP DNS (formerly known as Global Traffic Manager or GTM)</li>
+        <li>BIG-IP ASM (Application Security Manager)</li>
+        <li>BIG-IP AWAF (Advanced Web Application Firewall)</li>
+        <li>BIG-IP v9.x.x – v21.x.x</li>
+        <li>BIG-IP iRules (TCL)</li>
+        <li>BIG-IP TMSH (Traffic Management Shell)</li>
+        <li>F5 XC (short for F5 Distributed Cloud Services)</li>
+        <li>F5 VIPRION, iSeries, rSeries, VE (Virtual Edition)</li>
       </ul>
     </div>
 
     <div class="skill-card">
       <h3>Security & PKI</h3>
       <ul>
-        <li>SSH, SSL/PKI Certificate Management</li>
-        <li>Vulnerability Assessment & Mitigation</li>
-        <li>Information Security, Risk Management</li>
-        <li>TLS/SSL Cipher Suite Analysis</li>
-        <li>TLS/SSL Security Assessment</li>
-        <span class="beyond-badge">Not on the resume</span>
-        <li>Let's Encrypt + ACME Certificate Automation (Traefik)</li>
+        <li>SSL/TLS Certificate Management</li>
+        <li>SSL/TLS Cryptographic Posture & Vulnerability Assessment</li>
+        <li>F5 BIG-IP Security Posture & Risk Hardening (Plane-Separated Security Governance & Remediation)</li>
         <li>SSL/TLS Termination & End-to-End Encryption</li>
+        <span class="beyond-badge">Not on the resume</span>
+        <li>Let's Encrypt + ACME Certificate Automation</li>
+        <li>Network Perimeter Filtering & Local Interface Port Hardening</li>
+        <li>Inter-VLAN Segmentation & Access Policy Management</li>
       </ul>
     </div>
 
     <div class="skill-card">
       <h3>Programming & Automation</h3>
       <ul>
-        <li>BASH Scripting, Python</li>
-        <li>C#, Microsoft Entity Framework</li>
+        <li>Systems & Operations Automation (Bash & Perl)</li>
+        <li>Command-Line Tooling (Python CLI)</li>
+        <li>Full-Stack Application Development (Python)</li>
+        <li>Legacy Development (C#, WPF, and Entity Framework (ORM))</li>
         <li>F5 iControl REST API</li>
-        <li>Process Automation</li>
-        <li>BIG-IP Configuration Posture and Analysis</li>
+        <span class="beyond-badge">Not on the resume</span>
+        <li>AI-Assisted Software Engineering</li>
+        <li>Agentic Workflow Automation</li>
+        <li>Public & Private CI/CD Engineering (GitHub / Forgejo)</li>
       </ul>
     </div>
 
     <div class="skill-card">
       <h3>Networking & DNS</h3>
       <ul>
-        <li>LANs, WANs, TCP/IP</li>
-        <li>Cisco Routers & Switches</li>
-        <li>UNIX BIND, Domain Management</li>
+        <li>Data Center Network Operations & Connectivity</li>
+        <li>Cisco Route / Switch (Former CCNA)</li>
+        <li>UNIX-based BIND DNS infrastructure in a hidden Primary (Shadow Master) Topology</li>
         <li>Multi-tier Network Architectures</li>
-        <li>Network Segmentation / VLAN Management</li>
         <span class="beyond-badge">Not on the resume</span>
         <li>Cloudflare DNS Management</li>
-        <li>Dynamic DNS</li>
-        <li>UniFi DNS / AdGuard Hybrid</li>
+        <li>DNS & Filtering (Pi-Hole, AdGuard, Technitium)</li>
       </ul>
     </div>
 
     <div class="skill-card">
       <h3>Systems & Infrastructure</h3>
       <ul>
-        <li>Solaris, IBM AIX, Linux, Windows, Mac</li>
-        <li>Disaster Recovery & System Monitoring</li>
+        <li>SUN Solaris, IBM AIX, Linux, Windows, Mac</li>
+        <li>Disaster Recovery</li>
+        <li>System Monitoring</li>
         <span class="beyond-badge">Not on the resume</span>
-        <li>Proxmox VE Cluster (Virtualization & HA)</li>
-        <li>pfSense Firewall & VPN Gateway (Retired)</li>
+        <li>ProxMox (Virtualization)</li>
+        <li>Firewalls (pfSense, OPNsense, Unifi)</li>
+        <li>VPN Gateway Management</li>
         <li>UniFi Network Management</li>
-        <li>TrueNAS ZFS Storage & Snapshots</li>
-        <li>Automated Backup Strategies & Testing</li>
+        <li>TrueNAS ZFS Storage Management</li>
+        <li>Synology Storage Management</li>
         <li>SMB/NFS Share Management</li>
-        <li>Offsite Replication & Disaster Recovery</li>
       </ul>
     </div>
 
     <div class="skill-card">
       <h3>Web & Diagnostics</h3>
       <ul>
-        <li>HTTP Debugging, TCP Dump Analysis</li>
+        <li>HTTP Debugging</li>
+        <li>TCP Dump Analysis</li>
         <li>Wireshark</li>
         <li>Web Administration & Support</li>
-        <li>Self-Hosting, Open Source</li>
+        <span class="beyond-badge">Not on the resume</span>
+        <li>PCAP Analyzer (Python & Streamlit)</li>
+        <li>PCAP Analyzer (Python Application / Dockerized)</li>
+        <li>BIG-IP ASM Policy Obfuscator (Python Dockerized)</li>
+        <li>BIG-IP ASM Policy Analyzer (Python Dockerized)</li>
+        <li>BIG-IP QKView Analyzer (AI Runbook)</li>
       </ul>
     </div>
 
     <div class="skill-card skill-card--beyond">
       <h3>Home Lab & Self-Hosted Infrastructure <span class="beyond-badge">Not on the resume</span></h3>
       <ul>
+        <li>Virtualization Management (ProxMox +10 Hosts)</li>
+        <li>ProxMox Backup Server(s)</li>
         <li>Docker & Docker Compose Orchestration</li>
-        <li>Traefik Reverse Proxy & Dynamic Routing</li>
+        <li>Traefik Reverse Proxy (and Certificate Management)</li>
         <!-- <li>GitHub Actions & CI/CD Pipelines</li> - In-Progress for Created Application Publications -->
-        <li>Jekyll Static Site Generation & GitHub Pages</li>
-        <li>NGINX Web Server Administration</li>
-        <li>Forgejo Self-Hosted Git Repo</li>
-        <li>Uptime Kuma Monitoring & Alerting</li>
+        <li>Forgejo Self-Hosted Git Repository</li>
+        <li>Zabbix, Grafana, Prometheus, Uptime-Kuma, etc.</li>
       </ul>
     </div>
 
     <div class="skill-card skill-card--beyond">
       <h3>Container Orchestration <span class="beyond-badge">Not on the resume</span></h3>
       <ul>
-        <li>K3s Lightweight Kubernetes (Pending Lab Redesign)</li>
+        <li>Infrastructure as Code (IaC)</li>
         <!-- <li>Helm Charts & Manifest Management</li> - Pending Lab Redesign -->
-        <li>Container Networking</li>
+        <li>Docker Container Networking</li>
         <li>Persistent Storage & Stateful Workloads</li>
+        <li>Container Lifecycle Management</li>
+        <li>Reverse Proxy & Ingress Routing</li>
+        <li>Container Security & Secrets Management</li>
+        <li>Observability, Logging & Monitoring</li>
+        <li>Backup & Disaster Recovery</li>
       </ul>
     </div>
 
     <div class="skill-card skill-card--beyond">
       <h3>AI & Agent Orchestration <span class="beyond-badge">Not on the resume</span></h3>
       <ul>
-        <li>Hermes Agent Orchestration (Multi-LLM)</li>
-        <li>Claude Code, Local LLMs (Ollama & LM Studio)</li>
-        <li>AI Agent Development & Prompt Engineering</li>
+        <li>Hermes Agent Harness</li>
+        <li>Pi AI Agent Harness</li>
+        <li>DeepSeek Agent Harness (Pending)</li>
+        <li>Claude, Claude-Code, VS Code Claude</li>
         <!-- <li>Python API Integrations & Scripting</li> - Lightly Used, but Future Planning for Custom Hermes and Claude Dashboard -->
         <li>Kanban-Driven Agent Orchestration</li>
+        <li>AI Agent Development & Prompt Engineering</li>
         <li>Automated Cron Jobs & Watchdog Pipelines</li>
-        <li>Structured Output & JSON Schema Workflows</li>
-        <li>AI Memory & Token Efficiency Obsession</li>
+      </ul>
+    </div>
+
+    <div class="skill-card skill-card--beyond">
+      <h3>AI Infrastructure Support <span class="beyond-badge">Not on the resume</span></h3>
+      <ul>
+        <li>NVIDIA NeMo Switchyard</li>
+        <li>FireCrawl (LLM Enabled with SearXNG)</li>
+        <li>Buzz Collaboration Platform (by Block)</li>
+        <li>Graphiti (Retired)</li>
+        <li>Cognee</li>
+        <li>LLM Wiki Brain</li>
+        <li>LLM Wiki Brain - MCP (Authored)</li>
+        <li>Ollama (Self-Hosted - Retired)</li>
+        <li>LM Studio (Self-Hosted - Retired)</li>
+        <li>Llama.cpp (LLM's configured as Services)</li>
       </ul>
     </div>
 
@@ -198,7 +235,8 @@ permalink: /about/
     </div>
     <ul class="job-details">
       <li>Daily operational support — in-depth troubleshooting, problem isolation, resolution, and root cause analysis for all assigned clients and cases.</li>
-      <li>Tier 1 escalation point for WTIT clients, mitigating issues before F5 Support Cases are generated; works all F5 cases on behalf of the client when needed.</li>
+      <li>Tier 1 escalation point for WTIT clients as part of the F5 PST (Partner Support) Program, mitigating issues before F5 Support Cases are generated; works all F5 cases on behalf of the client when needed.</li>
+      <li>General question to Advanced Issue Support. Client selected severity cases for questions, problems or analysis, or project level efforts. This level of support provides a wide range of support options to clients as well as engineering exposure to any range of engagement topics from simple to advanced.</li>
       <li>Deep device configuration analysis beyond F5 iHealth recommendations, each analysis is tailored and target for each client to expose issues that triggerd the analysis and more of then than not, problems the client isn't aware of.</li>
       <li>WAF policy creation, correction, and tuning — optimizing Positive and Negative Security Models per application.</li>
       <li>Developed automation analysis tools using BASH, Python, and iControl to identify system improvement opportunities.</li>
@@ -206,11 +244,9 @@ permalink: /about/
     </ul>
     <div class="job-beyond">
       <span class="job-beyond-label">What the resume doesn't say:</span>
-      <p>The resume says F5 engineer. What it doesn't capture is everything I built outside that scope during the same six years. While working across dozens of clients — context-switching between WAF tuning, root-cause analysis, device upgrades, platform migrations, and configuration audits at breakneck speed — I was also building a full-stack home infrastructure from the ground up.<br />
+      <p>The resume says F5 Architect and Security Engineer. What it doesn't capture is everything I built outside that scope during the same period of time. While working across dozens of clients — context-switching between WAF tuning, root-cause analysis, device upgrades, platform migrations, and configuration audits at breakneck speed — I was also building a full-stack home infrastructure from the ground up.<br />
       <br />
-      Proxmox Virtualization and Backup Systems with Email Reports. Learning pfSense firewall with VLAN segmentation and VPN gateways (then retiring it for UniFi). TrueNAS ZFS storage with automated snapshots. Self-hosted DNS via UniFi and AdGuard. Traefik reverse proxy with Let's Encrypt ACME automation. Docker orchestration, Forgejo git, Uptime Kuma monitoring, NGINX — all running, all maintained, all battle-tested.<br />
-      <br />
-      And then came AI. Running Hermes Agent for multi-LLM orchestration. Running and then Retiring Agent-Zero. Tinkering with NemoClaw. Testing Cursor before switching to Claude Code for development. Local LLMs through Ollama and LM Studio. Kanban-driven agent pipelines, automated cron watchdogs, structured output workflows. These aren't experiments — they are production systems I rely on daily.<br />
+      And then came AI. I have heavily invested into AI but in a different way than most. AI is a tool and that is how I use AI, to research, teach me new things, accelerate my ability to analyze issues, or create tools (programmatic or agentic). While others are looking for answers, I am looking for solutions.<br />
       <br />
       Six years at WTIT taught me how to carry unfamiliar environments in my head, ramp fast, and deliver under pressure. The lab taught me how to build what comes next and to invest in myself.</p>
     </div>
@@ -318,6 +354,7 @@ permalink: /about/
         <li>Splunk Certified Power User <span class="cert-year">Obtained 2016</span></li>
         <li>F5 Advanced Administration Topics <span class="cert-year">Obtained 2006</span></li>
         <li>Linux+ Certified Professional <span class="cert-year">Obtained 2002</span></li>
+        <li>Cisco CCNA <span class="cert-year">Obtained 2002</span></li>
       </ul>
     </div>
 

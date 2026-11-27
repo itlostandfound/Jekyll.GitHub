@@ -14,6 +14,8 @@ Hermes supports a primary model and an ordered fallback chain. When the primary 
 
 **Configuration in `~/.hermes/config.yaml`:**
 
+> **NOTE:** This is an example of a default Hermes Primary and Fallback Model system. Because I've switched to using NVIDIA Nemo Switchyard I now only utilize the Primary "model" configuration. Switchyard is capable of model switching internally between locally hosted LLM's and Cloud hosted LLM's based on availability and/or the Judged difficulty of the task.
+
 ```yaml
 model:
   default: glm-5.1
@@ -43,15 +45,6 @@ custom_providers:
 ```
 
 **Critical pitfall:** The `api_key` field is required for the dashboard's `fetch_api_models()` discovery code to run. Without it, models won't show up even though the endpoint is reachable. Use `key_env: OLLAMA_API_KEY` for Ollama Cloud — a bare string like `api_key: ollama` causes HTTP 401 on cloud endpoints.
-
-### Our Model History
-
-| Period | Primary | Provider | Notes |
-|---|---|---|---|
-| May 2026 | Qwen3-8B | Local llama.cpp :8081 | Self-hosted on Mac Mini M4 |
-| May 2026 | qwen3-8b | LM Studio :1234 | Migrated from llama.cpp for GUI convenience |
-| Jun 2026 | GLM-5.1 | Ollama Cloud | Cloud provider, reliable and fast |
-| Jun 2026 | MiniMax-M2.7 | Ollama Cloud | Fallback when GLM-5.1 is rate-limited |
 
 ### Adding Cloud Models
 

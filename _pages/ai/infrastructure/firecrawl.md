@@ -1,7 +1,7 @@
 ---
 layout: single
 title: Firecrawl
-permalink: /ai/unified/firecrawl/
+permalink: /ai/infrastructure/firecrawl/
 ---
 
 ## Firecrawl

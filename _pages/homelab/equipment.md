@@ -24,38 +24,38 @@ permalink: /homelab/equipment/
       <tr>
         <td>Basilisk</td>
         <td>MINISFORUM EliteMini HX90<br />AMD Ryzen 9 5900HX</td>
-        <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1x 2 TB m.2NVMe<br />2 x Samsung 2TB SSD</td>
-        <td>ProxMox Hypervisor<br />POC Testing Server</td>
+        <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1 x 500 GB m.2NVMe<br />1 x 1 TB SSD</td>
+        <td>ProxMox Hypervisor<br />- DevSecOps Training Server</td>
       </tr>
       <tr>
         <td>Manticore</td>
         <td>MINISFORUM EliteMini HX90<br />AMD Ryzen 9 5900HX</td>
-        <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1x 2 TB m.2NVMe<br />2 x Samsung 2TB SSD</td>
-        <td>ProxMox Hypervisor<br />- Home Services<br />-Forgejo Git Repo</td>
+        <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1 x 500 GB m.2NVMe<br />2 x 500 GB SSD</td>
+        <td>ProxMox Hypervisor<br />- Pending Re-deployment</td>
       </tr>
       <tr>
         <td>Cerberus</td>
         <td>MINISFORUM EliteMini HX90<br />AMD Ryzen 9 5900HX</td>
         <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1x 2 TB m.2NVMe<br />2 x Samsung 2TB SSD</td>
-        <td>ProxMox Hypervisor<br />- System Monitoring<br />- ProxMox Backup Server</td>
+        <td>ProxMox Hypervisor<br />- AI Stack Control Center<br />- Buzz Server (Agent Communication)<br />- Isolated Claude Development<br />- Firecrawl<br />- SearXNG<br />- Hermes AI Agent<br />- Claude Agent<br />- Pi AI Harness Agents<br />- Deepseek Harness AI Agents (Future)<br />- NVIDIA NeMo Switchyard</td>
       </tr>
       <tr>
         <td>TheDodo</td>
         <td>MINISFORUM EliteMini HX90<br />AMD Ryzen 9 5900HX</td>
-        <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1x 2 TB m.2NVMe<br />2 x Samsung 2TB SSD</td>
+        <td>8 Core 16 Threads<br />64GB DDR4 RAM<br />1 x 1 TB m.2NVMe<br />2 x Samsung 2TB SSD</td>
         <td>ProxMox Hypervisor<br />- 4 x F5 BIG-IP VE Lab Boxes<br />- 3 x Test Node LXC Containers</td>
       </tr>
       <tr>
         <td>Medusa</td>
         <td>MINISFORUM N5 Pro · AI NAS</td>
         <td>- 5-Bay NAS<br />- 96GB DDR5 ECC RAM</td>
-        <td>ProxMox Hypervisor<br />- Isolation VLAN AdGuard DNS Servers<br />- Work Services<br />- Hermes-Agent Test Server<br />- TrueNAS</td>
+        <td>ProxMox Hypervisor<br />- TrueNAS<br />- ProxMox Backup Server<br />- Other Services</td>
       </tr>
       <tr>
         <td>Olympus</td>
         <td>45Drives HL15 · 15-bay</td>
         <td>SuperMicro H11SSL-i Version 2.0<br />EPYC 7301 - 16 Core / 32 Thread Processor<br />256GB DDR4 RAM</td>
-        <td>Primary Storage — TrueNAS ZFS backbone<br />- Pending Configuration</td>
+        <td>ProxMox Hypervisor<br />- TrueNAS<br />- Forgejo Git Repository (Legacy)<br />- Forgejo AI Git Repository<br />- ProxMox Backup Server<br />- Other Services</td>
       </tr>
       <tr>
         <td>Kenny</td>
@@ -67,37 +67,31 @@ permalink: /homelab/equipment/
         <td>MacMiniM4LLM</td>
         <td>Apple Mac Mini M4 Pro</td>
         <td>64GB Unified Memory</td>
-        <td>Dedicated LLM Inference Box<br />- LM Studio<br />- Hermes-Agent<br />- Claude<br />- Claude-Code (Anthropic)<br />- Claude-Code (LLM Override)</td>
-      </tr>
-      <tr>
-        <td>No-Name-Yet</td>
-        <td>Apple Mac Mini M4</td>
-        <td>48GB Unified Memory</td>
-        <td>Dedicated LLM inference box</td>
+        <td>Dedicated LLM Inference Box<br />- LM Studio (Retired)<br />- Ollama (Retired)<br />- Llama.cpp (tuned LLM Host)</td>
       </tr>
       <tr>
         <td>Minotaur</td>
         <td>Asus Ascent GX10</td>
         <td>128GB Unified Memory · AI Workstation</td>
-        <td>AI Workstation - Awaiting A Role</td>
+        <td>Dedicated LLM Appliance (GB10 GPU)<br />- Llama.cpp — Flash-Next (Capable Tier Model Host)<br />- Capable Tier Backend for Switchyard Router<br />- 262K Context Window across the Ladder</td>
       </tr>
       <tr>
         <td>Zimaboard 1</td>
         <td>ZimaBoard 832</td>
         <td>N3450 Processor - 4 Cores<br />8GB RAM<br />32GB eMMC 5.1<br />500GB SSD</td>
-        <td>ProxMox Hypervisor<br />- AdGuard DNS - Internal DNS (Primary)<br />- AdGuard DNS - WiFi DNS (Primary)</td>
+        <td>ProxMox Hypervisor<br />- Technitium - Primary DNS Server<br />- Technitium - Query Database</td>
       </tr>
       <tr>
         <td>Zimaboard 2</td>
         <td>ZimaBoard 832</td>
         <td>N3450 Processor - 4 Cores<br />8GB RAM<br />32GB eMMC 5.1<br />500GB SSD</td>
-        <td>ProxMox Hypervisor<br />- AdGuard DNS - Internal DNS (Secondary)<br />- AdGuard DNS - WiFi DNS (Secondary)</td>
+        <td>ProxMox Hypervisor<br />- Technitium - Secondary DNS Server</td>
       </tr>
       <tr>
-        <td>Captain Nemo</td>
+        <td>Mercury</td>
         <td>Zimaboard 2 1664</td>
         <td>Intel N150 - 4 Cores<br />16GB LPDDR5 RAM<br />32GB EMMC<br />2TB Samsung SSD</td>
-        <td>Experimental<br />- Was running NemoClaw (Currently Offline)</td>
+        <td>Monitoring Server<br />- Traefik<br />- Grafana<br />- Prometheus<br />- Telegraf<br />- Uptime-Kuma<br />- InfluxDB2</td>
       </tr>
       <tr>
         <td>The Crypt</td>

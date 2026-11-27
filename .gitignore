@@ -9,3 +9,4 @@ Gemfile.lock
 *.bak
 .DS_Store
 publish.sh
+.bundle

@@ -7,6 +7,7 @@ permalink: /homelab/self-hosted/
 <div class="resume-hero">
   <p class="resume-tagline">If solves a problem, makes me more efficient, and can run locally, it runs in my lab.</p>
   <p class="resume-summary">Self-hosted services aren't just for privacy, they are a learning experience of a different type.  I'm in the constant search for or creating tools that make me more efficient.  Saving time gives me time to learn and try new things, a pursuit I enjoy.</p>
+  <p class="note">NOTE: This is not an exhaustive list.  If you poke around here you'll see mention of other applications and tools that I have created for myself that are purpose driven.  I've only listed the names of public applications that (if interesting to you), you can download and run yourself.  So the answer to "Is this it?" is "No, not hardly."</p>
 </div>
 
 <h2 class="section-title">Open Source Resources</h2>
@@ -30,27 +31,9 @@ permalink: /homelab/self-hosted/
     <tbody>
       <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/adguard-home.png" alt="AdGuard Home" width="24" height="24" style="vertical-align:middle; margin-right:6px;">AdGuard Home</td>
-        <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
+        <td><span style="background-color:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Retired</span></td>
         <td><a href="https://hub.docker.com/r/adguard/adguardhome">Docker Hub</a></td>
         <td>Network-wide ad and tracker blocking DNS server. Drops ads at the DNS layer before they load. Supports DHCP, encrypted DNS (DoH/DoT/DoQ), per-client filtering rules, and real-time query logs.</td>
-      </tr>
-      <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/bytestash.png" alt="ByteStash" width="24" height="24" style="vertical-align:middle; margin-right:6px;">ByteStash</td>
-        <td><span style="background-color:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Decom</span></td>
-        <td><a href="https://github.com/jordan-dalby/ByteStash">GHCR</a></td>
-        <td>Self-hosted code snippet manager. React + Node.js, SQLite storage. Has an MCP endpoint so AI assistants can search and manage snippets. Supports OIDC SSO.</td>
-      </tr>
-      <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/coder.png" alt="Code Server" width="24" height="24" style="vertical-align:middle; margin-right:6px; background-color:white; border-radius:4px; padding:2px;">Code Server</td>
-        <td><span style="background-color:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Decom</span></td>
-        <td><a href="https://hub.docker.com/r/codercom/code-server">Docker Hub</a></td>
-        <td>VS Code in the browser. Full VS Code experience accessible from any device. Supports extensions, terminals, and all desktop features. Ideal for remote development on a headless server.</td>
-      </tr>
-      <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/dumbpad.png" alt="DumbPad" width="24" height="24" style="vertical-align:middle; margin-right:6px;">DumbPad</td>
-        <td><span style="background-color:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Decom</span></td>
-        <td><a href="https://hub.docker.com/r/dumbwareio/dumbpad">Docker Hub</a></td>
-        <td>Minimal collaborative notepad with fuzzy search and Markdown preview. Very lightweight scratch pad for quick shared notes.</td>
       </tr>
       <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/file-browser.png" alt="FileBrowser" width="24" height="24" style="vertical-align:middle; margin-right:6px;">FileBrowser</td>
@@ -89,12 +72,6 @@ permalink: /homelab/self-hosted/
         <td>Leading open-source data visualization and dashboarding platform. Connects to Prometheus, InfluxDB, Loki, and dozens of other data sources. 1B+ pulls.</td>
       </tr>
       <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/homer.png" alt="Homer" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Homer</td>
-        <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
-        <td><a href="https://hub.docker.com/r/b4bz/homer">Docker Hub</a></td>
-        <td>Dead simple static homepage/dashboard. Pure HTML/JS, single YAML config. No backend, no Docker API integration. Lightweight but less feature-rich than Homepage.</td>
-      </tr>
-      <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/homepage.png" alt="Homepage" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Homepage</td>
         <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
         <td><a href="https://hub.docker.com/r/gethomepage/homepage">Docker Hub</a></td>
@@ -123,18 +100,6 @@ permalink: /homelab/self-hosted/
         <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
         <td><a href="https://hub.docker.com/r/jekyll/jekyll">Docker Hub</a></td>
         <td>Static site generator that transforms Markdown into websites and blogs. Ruby-based, blog-aware, and the engine behind GitHub Pages. Supports themes, plugins, and Liquid templating.</td>
-      </tr>
-      <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/jotty.png" alt="Jotty" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Jotty</td>
-        <td><span style="background-color:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Decom</span></td>
-        <td><a href="https://github.com/fccview/jotty">GHCR</a></td>
-        <td>Lightweight self-hosted notes and checklists app. File-based storage (Markdown/JSON, no database), PGP encryption, PWA installable, 14 themes, sharing, REST API.</td>
-      </tr>
-      <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/kanboard.png" alt="Kanboard" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Kanboard</td>
-        <td><span style="background-color:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Decom</span></td>
-        <td><a href="https://hub.docker.com/r/kanboard/kanboard">Docker Hub</a></td>
-        <td>Minimalist Kanban project management tool. PHP-based, supports SQLite, MySQL/MariaDB, PostgreSQL. Lightweight. Supports amd64 and ARM. Good for personal or small-team task tracking.</td>
       </tr>
       <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/kasm-workspaces.png" alt="KASM Workspaces" width="24" height="24" style="vertical-align:middle; margin-right:6px; background-color:white; border-radius:4px; padding:2px;">KASM Workspaces</td>
@@ -215,10 +180,10 @@ permalink: /homelab/self-hosted/
         <td>Free, open-source resume builder. Drag-and-drop editor, multiple versions, PDF export. Custom fonts, themes, and layouts. Built with React, uses PostgreSQL backend. V4 is current.</td>
       </tr>
       <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/readeck.png" alt="Readeck" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Readeck</td>
-        <td><span style="background-color:#dc2626;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Decom</span></td>
-        <td><a href="https://readeck.org/en/docs/compose">Codeberg</a></td>
-        <td>Self-hosted bookmark manager and read-it-later app. Saves articles, images, and videos from the web, stores content locally for offline reading. Written in Go, SQLite or PostgreSQL.</td>
+        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/technitium.png" alt="Technitium DNS" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Technitium DNS</td>
+        <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
+        <td><a href="https://hub.docker.com/r/technitium/dns-server">Docker Hub</a></td>
+        <td>Authoritative and recursive DNS server with a web console. Supports DNS-over-TLS, HTTPS, and QUIC, conditional forwarding, caching, blocklists, and detailed query logging. Primary DNS for the lab with a backing query database.</td>
       </tr>
       <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/traefik.png" alt="Traefik" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Traefik</td>
@@ -281,9 +246,21 @@ permalink: /homelab/self-hosted/
     <tbody>
       <tr>
         <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/agent-zero.png" alt="Agent Zero" width="24" height="24" style="vertical-align:middle; margin-right:6px; background-color:white; border-radius:4px; padding:2px;">Agent Zero</td>
-        <td><span style="background-color:#2563eb;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Testing</span></td>
+        <td><span style="background-color:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Retired</span></td>
         <td><a href="https://github.com/frdel/agent-zero">GitHub</a></td>
         <td>Autonomous AI agent framework designed for genuine problem-solving. Uses tool-calling, web search, and code execution in a self-correcting loop. Runs locally with Docker sandboxing for safe code execution.</td>
+      </tr>
+      <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/buzz.png" alt="Buzz" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Buzz Server</td>
+        <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
+        <td><a href="https://buzz.xyz/">Official</a></td>
+        <td>Nostr-based collaboration platform by Block (formerly Square). Relay, desktop client, and channels with dedicated bot-role agent seats over NIP-29-style events. Carries the lab's agent communication, with Hermes seated as a bot.</td>
+      </tr>
+      <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/deepseek.png" alt="DeepSeek" width="24" height="24" style="vertical-align:middle; margin-right:6px;">DeepSeek AI Agent Harness</td>
+        <td><span style="background-color:#ca8a04;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending</span></td>
+        <td>GitHub</td>
+        <td>Planned agentic harness for DeepSeek model deployments on the lab's AI stack. Will join the agent harness fleet alongside Hermes, Pi, and Claude for local and routed task execution.</td>
       </tr>
       <tr>
         <td><img src="{{ '/assets/images/icons/firecrawl-icon.png' | relative_url }}" alt="Firecrawl" width="24" height="24" style="vertical-align:middle; margin-right:6px; background-color:white; border-radius:4px; padding:2px;">Firecrawl</td>
@@ -299,15 +276,27 @@ permalink: /homelab/self-hosted/
       </tr>
       <tr>
         <td><img src="https://cdn.simpleicons.org/lmstudio" alt="LM Studio" width="24" height="24" style="vertical-align:middle; margin-right:6px; background-color:white; border-radius:4px; padding:2px;">LM Studio</td>
-        <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
+        <td><span style="background-color:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Retired</span></td>
         <td><a href="https://lmstudio.ai/">Official</a></td>
         <td>Local LLM inference app for macOS and Windows. Download and run GGUF models with a GUI. Supports OpenAI-compatible API server for connecting agents and apps to local models on Apple Silicon and NVIDIA GPUs.</td>
       </tr>
       <tr>
-        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/ollama.png" alt="Ollama" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Ollama</td>
+        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/nvidia.png" alt="NVIDIA" width="24" height="24" style="vertical-align:middle; margin-right:6px;">NVIDIA NeMo Switchyard</td>
         <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
+        <td>GitHub</td>
+        <td>OpenAI-compatible LLM routing layer built on NVIDIA NeMo microservices. Classifies each session by difficulty and dispatches across the lab's inference stack with direct passthrough routes, a judge-gated ladder, and a Prometheus metrics endpoint.</td>
+      </tr>
+      <tr>
+        <td><img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/ollama.png" alt="Ollama" width="24" height="24" style="vertical-align:middle; margin-right:6px;">Ollama</td>
+        <td><span style="background-color:#6b7280;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Retired</span></td>
         <td><a href="https://hub.docker.com/r/ollama/ollama">Docker Hub</a></td>
         <td>Lightweight local LLM runtime. Pull and run models with a single command. OpenAI-compatible API for drop-in integration with agents and tools. Supports GGUF quantization and multimodal models.</td>
+      </tr>
+      <tr>
+        <td>Pi AI Agent Harness</td>
+        <td><span style="background-color:#16a34a;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Active</span></td>
+        <td>GitHub</td>
+        <td>Lightweight agentic harness for driving multi-step LLM tasks with tool calls. Runs against the lab's OpenAI-compatible model endpoints through the Switchyard router.</td>
       </tr>
     </tbody>
   </table>
@@ -361,42 +350,6 @@ permalink: /homelab/self-hosted/
         <td><span style="background-color:#d97706;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Pending Rebuild</span></td>
         <td><a href="https://hub.docker.com/r/zabbix/zabbix-server-pgsql">Docker Hub</a></td>
         <td>Enterprise-class open-source monitoring for networks, servers, VMs, and cloud. Agent and agentless monitoring, auto-discovery, distributed architecture, and advanced alerting. Web UI with graphs and dashboards.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-<h2 class="section-title">Personal Projects</h2>
-
-<div class="resume-section">
-  <table class="job-table">
-    <colgroup>
-      <col style="min-width:190px;">
-      <col style="width:140px;">
-      <col style="width:100px;">
-      <col>
-    </colgroup>
-    <thead>
-      <tr>
-        <th>Application</th>
-        <th>Status</th>
-        <th>Source</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Star Search</td>
-        <td><span style="background-color:#7c3aed;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">In-Development</span></td>
-        <td>GitHub</td>
-        <td>An agentic application that utilizes a locally hosted Firecrawl instance (as a requirement) to find available jobs on a user defined list of sites.  This then queues the jobs for an agentic analysis of the job posting and scores them based on the user defined skills.  This is functional and operational, but requires additional development prior to release consideration.</td>
-      </tr>
-
-      <tr>
-        <td>Task Tracker</td>
-        <td><span style="background-color:#0d9488;color:white;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;white-space:nowrap">Released / In-Development</span></td>
-        <td><a href="https://github.com/itlostandfound/Task-Tracker">GitHub</a></td>
-        <td>Full-stack task tracking dashboard with a dark-themed royal aesthetic UI. Manage projects, efforts, and initiatives with severity levels, checklists, notes, and drag-and-drop reordering. FastAPI backend, React frontend.</td>
       </tr>
     </tbody>
   </table>

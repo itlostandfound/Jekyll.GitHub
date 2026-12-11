@@ -1,8 +1,57 @@
 ---
 layout: default
 ---
-<div class="page-content">
+<div class="page-content post-body">
+  <a class="post-back" href="{{ '/blog/' | relative_url }}">Back to Blog</a>
   <h1>{{ page.title }}</h1>
-  <p style="color: var(--text-muted); font-size: .9rem; margin-bottom: 1.5rem;">{{ page.date | date: '%B %d, %Y' }}</p>
+  <div class="post-meta">
+    <span class="post-meta-item">{{ page.date | date: '%B %-d, %Y' }}</span>
+    <span class="post-meta-dot">&middot;</span>
+    {% assign words = content | number_of_words %}{% assign mins = words | divided_by: 200 %}{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+    <span class="post-meta-item">{{ mins }} min read</span>
+    {% if page.categories.size > 0 %}
+    <span class="post-meta-dot">&middot;</span>
+    <span class="post-meta-tags">{% for c in page.categories %}<span class="post-tag">{{ c }}</span>{% endfor %}</span>
+    {% endif %}
+  </div>
+  {% if page.image %}
+  <img class="post-hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+  {% endif %}
+  <details class="post-toc">
+    <summary>Contents</summary>
+    <ul class="post-toc-list"></ul>
+  </details>
   {{ content }}
+  {% assign related = "" | split: "" %}{% for p in site.posts %}{% if p.url == page.url %}{% continue %}{% endif %}{% assign is_related = false %}{% for c in page.categories %}{% if p.categories contains c %}{% assign is_related = true %}{% endif %}{% endfor %}{% if is_related %}{% assign related = related | push: p %}{% endif %}{% endfor %}
+  {% if related.size > 0 %}
+  <div class="post-related">
+    <h2>Related Posts</h2>
+    <ul>
+      {% for p in related limit: 3 %}
+      <li>
+        <a class="post-related-link" href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        <span class="post-related-date">{{ p.date | date: '%B %-d, %Y' }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
 </div>
+<script>
+(function () {
+  var heads = Array.prototype.slice.call(document.querySelectorAll('.post-body h2')).filter(function (h) { return !h.closest('.post-related'); });
+  var toc = document.querySelector('.post-toc');
+  if (!toc) { return; }
+  if (heads.length < 3) { toc.remove(); return; }
+  var list = toc.querySelector('.post-toc-list');
+  heads.forEach(function (h, i) {
+    if (!h.id) { h.id = 'section-' + (i + 1); }
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+})();
+</script>
